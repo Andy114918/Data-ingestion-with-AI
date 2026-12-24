@@ -1,9 +1,10 @@
 import pandas as pd
 from google import genai
 import json
+import os
 
-# 1. Configuration - Use your API Key
-client = genai.Client(api_key="YOUR_GEMINI_API_KEY")
+# 1. Configuration - reads your key from the GEMINI_API_KEY environment variable
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 # 2. Define your "Gold Standard" Schema
 # This is what your downstream database expects
